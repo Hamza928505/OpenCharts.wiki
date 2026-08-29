@@ -1,6 +1,6 @@
 # OpenCharts
 
-**98 chart types** you can edit live and copy as HTML, CSS and JavaScript.
+**114 chart types** you can edit live and copy as HTML, CSS and JavaScript.
 No build step, no framework, no account.
 
 **[Open the gallery](https://hamza928505.github.io/OpenCharts/)**
@@ -12,7 +12,7 @@ chart, read a file. This wiki is the **reference**: the parts too long to sit in
 
 | Page | What it answers |
 |---|---|
-| [Chart Catalogue](Chart-Catalogue) | All 98 charts, what each is for, which engine draws it |
+| [Chart Catalogue](Chart-Catalogue) | All 114 charts, what each is for, which engine draws it |
 | [Data Formats](Data-Formats) | "I have this table — what can draw it?" |
 | [Reading a Chart](Reading-a-Chart) | How to read each chart, and how each one misleads |
 | [FAQ](FAQ) | Nothing renders, my file will not read, my country is grey |
@@ -21,24 +21,24 @@ chart, read a file. This wiki is the **reference**: the parts too long to sit in
 
 | | |
 |---|---|
-| Charts | 98 |
+| Charts | 114 |
 | Categories | 15 |
 | Table layouts accepted | 15 |
-| Charts needing no charting library at all | 42 |
+| Charts needing no charting library at all | 54 |
 
 ### Categories
 
-- **Line & Area** — 12 charts
+- **Line & Area** — 13 charts
 - **Bar** — 9 charts
 - **Deviation** — 3 charts
-- **Part to Whole** — 8 charts
+- **Part to Whole** — 11 charts
 - **Radar** — 3 charts
-- **Scatter** — 5 charts
-- **Distribution** — 10 charts
-- **Hierarchy** — 6 charts
-- **Network** — 5 charts
-- **Flow** — 5 charts
-- **Comparison** — 12 charts
+- **Scatter** — 8 charts
+- **Distribution** — 11 charts
+- **Hierarchy** — 7 charts
+- **Network** — 6 charts
+- **Flow** — 6 charts
+- **Comparison** — 17 charts
 - **Finance** — 4 charts
 - **Geo** — 8 charts
 - **KPI & Micro** — 3 charts
@@ -51,8 +51,8 @@ Each chart is drawn by whichever engine suits it; the badge on every gallery til
 | Engine | Charts |
 |---|---|
 | Chart.js | 39 |
-| Canvas 2D — hand-drawn, no charting library | 36 |
-| D3 — SVG, including every map | 17 |
+| Canvas 2D — hand-drawn, no charting library | 48 |
+| D3 — SVG, including every map | 21 |
 | OpenCharts engine — dependency-free | 5 |
 | DOM / CSS | 1 |
 
@@ -65,4 +65,4 @@ table underneath it.
 
 ---
 
-*MIT licensed. Generated from the registry — where a count here disagrees with the code, the code is right.*
+*Generated from the registry by `tools/build-wiki.mjs`. Do not edit by hand — regenerate.*

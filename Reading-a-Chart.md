@@ -83,6 +83,12 @@ chart itself.
 
 **Watch for.** Distance from the centre confounds time and value. Only use it when the cycle itself is the point.
 
+### [Radial Line](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-line)
+
+**Reading it.** Distance from the centre is the value; going clockwise walks one full cycle. The line closes because the cycle does.
+
+**Watch for.** The same value covers more area further out, so the outer rings look bigger than they are. Only use it where the wrap-around actually means something.
+
 ## Bar
 
 ### [Vertical Bar](https://hamza928505.github.io/OpenCharts/studio.html?chart=bar-vertical)
@@ -197,11 +203,29 @@ chart itself.
 
 **Watch for.** Counting is accurate but slow. Good for a handful of categories, poor for many.
 
+### [Dot Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=dot-matrix)
+
+**Reading it.** Count the dots. Each one is the same number of units, so a block twice as long is twice as much.
+
+**Watch for.** Past a few hundred dots nobody counts them and it becomes a bar chart with extra steps. Raise the units-per-dot instead.
+
 ### [Proportional Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=proportional-area)
 
 **Reading it.** Area, not width, carries the value — the shapes are scaled by square root so this holds.
 
 **Watch for.** Area comparisons are approximate at best. Use it for orders of magnitude, not for precise ratios.
+
+### [Radial Column](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-column)
+
+**Reading it.** Each column grows outward from the inner circle. Longer is more.
+
+**Watch for.** The columns fan out, so an outer bar is drawn wider than an inner one of the same value. Comparing two columns on opposite sides is guesswork.
+
+### [Nested Proportional Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=nested-area)
+
+**Reading it.** Area is the value and the figures sit one inside another, so a part is literally contained by its whole.
+
+**Watch for.** People read the width, not the area, and so overestimate the small ones. Nesting also implies containment — do not nest categories that are not actually subsets.
 
 ### [Pictogram (Isotype)](https://hamza928505.github.io/OpenCharts/studio.html?chart=pictogram)
 
@@ -248,6 +272,24 @@ chart itself.
 **Reading it.** Position gives two measures, bubble area gives a third.
 
 **Watch for.** Area is judged poorly and large bubbles hide small ones behind them. Keep the third measure secondary.
+
+### [Hexagonal Binning](https://hamza928505.github.io/OpenCharts/studio.html?chart=hexbin)
+
+**Reading it.** Each hexagon covers a patch of the plane; its shade is how many points landed inside. Dark means crowded.
+
+**Watch for.** The hexagon size decides the picture. Make them large enough and every cloud looks like one smooth blob.
+
+### [Scatterplot Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=splom)
+
+**Reading it.** Read one row at a time: the variable named on the left is the vertical axis in every panel across it. Look for panels with a slope.
+
+**Watch for.** With six variables this is thirty panels, and some will look correlated by chance alone. Treat it as a place to find a question, not an answer.
+
+### [2D Density Contour](https://hamza928505.github.io/OpenCharts/studio.html?chart=density-contour)
+
+**Reading it.** Bands are lines of equal density, like contours on a map. Tightly packed bands are a steep climb into a peak.
+
+**Watch for.** The bandwidth is a choice, not a measurement. Too high invents one hill where there were two; too low turns every point into its own island.
 
 ### [Connected Scatter](https://hamza928505.github.io/OpenCharts/studio.html?chart=connected-scatter)
 
@@ -323,6 +365,12 @@ chart itself.
 
 **Watch for.** Segment area grows with radius, exaggerating the outer values unless scaled for it.
 
+### [Stem & Leaf Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=stem-leaf)
+
+**Reading it.** The stem is the leading digits, each leaf one observation sharing it. The length of a row is a bar; the digits in it are the actual values.
+
+**Watch for.** It only works while the leaves fit on one line. A large batch runs off the edge, and the stem size has the same effect a bin width does on a histogram.
+
 ## Hierarchy
 
 ### [Treemap](https://hamza928505.github.io/OpenCharts/studio.html?chart=treemap)
@@ -361,6 +409,12 @@ chart itself.
 
 **Watch for.** Cells are about distance, not about any value at the point. Big cell means remote, not important.
 
+### [Radial Dendrogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=dendrogram-radial)
+
+**Reading it.** The root is at the centre and depth runs outward; every leaf sits on the rim. Follow a branch out to see what is under it.
+
+**Watch for.** Angle carries no meaning, so two leaves near each other on the rim may be nowhere near each other in the tree. Only the connecting lines say what belongs together.
+
 ## Network
 
 ### [Network Graph](https://hamza928505.github.io/OpenCharts/studio.html?chart=network)
@@ -392,6 +446,12 @@ chart itself.
 **Reading it.** Overlapping regions are items belonging to more than one set. Numbers give each region’s size.
 
 **Watch for.** Region areas are rarely proportional to their counts. Read the labels, not the geometry.
+
+### [Non-ribbon Chord](https://hamza928505.github.io/OpenCharts/studio.html?chart=chord-nonribbon)
+
+**Reading it.** Each curve is one connection between two nodes on the rim. Node size is how many connections it has.
+
+**Watch for.** The curves have no thickness, so this says who is connected and nothing about how much. Bundling makes the middle dense on purpose — count at the rim, not the centre.
 
 ## Flow
 
@@ -425,7 +485,25 @@ chart itself.
 
 **Watch for.** No flat baseline anywhere, so individual values are hard to read. It shows rhythm and composition, not amounts.
 
+### [Alluvial Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=alluvial)
+
+**Reading it.** Block height is how many are in that state; ribbon thickness is how many moved between two states. Follow one ribbon left to right to trace a group.
+
+**Watch for.** The vertical order of blocks is chosen to reduce crossings, not to rank them. Reading it as an ordering is the usual mistake.
+
 ## Comparison
+
+### [Word Cloud](https://hamza928505.github.io/OpenCharts/studio.html?chart=word-cloud)
+
+**Reading it.** Bigger words occur more often. Read the largest few and stop — that is all this chart reliably says.
+
+**Watch for.** Area, not length, encodes the count, and people judge area badly. Position and colour mean nothing at all here, and a long word looks larger than a short one of the same count.
+
+### [Tally Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=tally-chart)
+
+**Reading it.** Marks come in gates of five, the fifth struck across the other four. Count the gates, then the leftovers.
+
+**Watch for.** This is for counts you can still see — twenty, not two hundred. Beyond that the gates blur and a bar is more honest.
 
 ### [Slope Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=slope-chart)
 
@@ -498,6 +576,24 @@ chart itself.
 **Reading it.** A year as a grid of weeks, one square per day, coloured by that day’s value.
 
 **Watch for.** Colour steps compress the scale, so a very busy day and a moderately busy one can look identical.
+
+### [Cycle Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=cycle-plot)
+
+**Reading it.** Each little line is one season’s trend across the years; the flat line through it is that season’s mean. Compare the means across seasons, and the slopes within them.
+
+**Watch for.** It answers two questions at once and they can disagree — a season can be the highest and the only one falling. Read the level and the slope separately.
+
+### [Dot Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=dot-plot)
+
+**Reading it.** Every row shares one horizontal axis; each dot is one series. The spread within a row is the gap between series.
+
+**Watch for.** The axis rarely starts at zero here, which is fine for comparing positions and wrong for reading ratios off it.
+
+### [Time Table](https://hamza928505.github.io/OpenCharts/studio.html?chart=time-table)
+
+**Reading it.** Rows are things, columns are slots, a block means something is scheduled. Block size is the value where that is switched on.
+
+**Watch for.** The empty cells carry as much of the message as the full ones. A grid that looks sparse because the data is missing reads identically to one that is genuinely free.
 
 ## Finance
 
@@ -629,4 +725,4 @@ chart itself.
 
 ---
 
-*Generated from `js/studio/chart-help.js`.*
+*Generated from the registry by `tools/build-wiki.mjs`. Do not edit by hand — regenerate.*

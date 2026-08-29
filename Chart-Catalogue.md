@@ -1,6 +1,6 @@
 # Chart Catalogue
 
-All 98 charts, grouped by category. **Every title links straight into the studio**,
+All 114 charts, grouped by category. **Every title links straight into the studio**,
 where the chart opens with editable data and a copyable snippet.
 
 The *Data* column names the table layout it reads — see [Data Formats](Data-Formats)
@@ -10,7 +10,7 @@ for what each means and how to lay one out.
 
 ## Line & Area
 
-12 charts.
+13 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
@@ -26,6 +26,7 @@ for what each means and how to lay one out.
 | [Fan Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=fan-chart) | A projection whose uncertainty widens with distance. History is one line; the future is a spread. | Chart.js | `labelValue` |
 | [Horizon Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=horizon-chart) | An area chart folded into bands so it survives being one-quarter the height. Density over precision. | Canvas 2D | `rowSeries` |
 | [Spiral Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=spiral-plot) | Time coiled outward so each turn is one cycle — weekly or seasonal rhythm becomes visible. | Canvas 2D | `labelValue` |
+| [Radial Line](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-line) | A cycle wrapped into a circle, so the end of one turn meets the start of the next. For seasons, hours and anything that repeats. | Canvas 2D | `labelSeries` |
 
 ## Bar
 
@@ -55,7 +56,7 @@ for what each means and how to lay one out.
 
 ## Part to Whole
 
-8 charts.
+11 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
@@ -64,8 +65,11 @@ for what each means and how to lay one out.
 | [Gauge](https://hamza928505.github.io/OpenCharts/studio.html?chart=doughnut-gauge) | A half doughnut reading one number against its ceiling. Score, capacity, progress. | Chart.js | `labelValue` |
 | [Polar Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=polar-area) | Equal angles, varying radius. Reads cyclical magnitude better than a pie. | Chart.js | `labelValue` |
 | [Nightingale Rose](https://hamza928505.github.io/OpenCharts/studio.html?chart=nightingale-rose) | Florence Nightingale's coxcomb: radius scaled by square root so area, not length, carries the value. | Canvas 2D | `labelValue` |
-| [Waffle](https://hamza928505.github.io/OpenCharts/studio.html?chart=waffle) | A hundred squares. Counting beats angle-judging, so small shares stay legible. | DOM/CSS | `items` |
+| [Waffle](https://hamza928505.github.io/OpenCharts/studio.html?chart=waffle) | A hundred squares. Counting beats angle-judging, so small shares stay legible. | DOM / CSS | `items` |
+| [Dot Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=dot-matrix) | One dot per unit, blocked by category. The count is there to be counted rather than estimated off an axis. | Canvas 2D | `items` |
 | [Proportional Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=proportional-area) | Shapes scaled so area — not width — carries the value. Nested to make the ratio directly comparable. | Canvas 2D | `items` |
+| [Radial Column](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-column) | Bars grown outward from a common circle. Fits many more categories than a bar chart, at the cost of comparing them exactly. | Canvas 2D | `labelValue` |
+| [Nested Proportional Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=nested-area) | Circles sized by area and drawn one inside another. Shows a part sitting inside its whole rather than beside it. | Canvas 2D | `items` |
 | [Pictogram (Isotype)](https://hamza928505.github.io/OpenCharts/studio.html?chart=pictogram) | Counting in icons rather than squares. Isotype’s rule still holds: repeat the symbol, never scale it. | Canvas 2D | `items` |
 
 ## Radar
@@ -80,19 +84,22 @@ for what each means and how to lay one out.
 
 ## Scatter
 
-5 charts.
+8 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
 | [Scatter](https://hamza928505.github.io/OpenCharts/studio.html?chart=scatter-basic) | Two measures per item. The eye reads correlation from the cloud, not from any one dot. | Chart.js | `labelValue` |
 | [Scatter — Clusters](https://hamza928505.github.io/OpenCharts/studio.html?chart=scatter-clusters) | Segments given their own colour, so the groups separate without a legend hunt. | Chart.js | `xyGroups` |
 | [Bubble](https://hamza928505.github.io/OpenCharts/studio.html?chart=bubble) | A scatter with a third measure in the radius. Area encodes size — never diameter. | Chart.js | `xyGroups` |
+| [Hexagonal Binning](https://hamza928505.github.io/OpenCharts/studio.html?chart=hexbin) | Counts points into hexagons and shades by how many landed in each. Reads density where a scatter has gone solid. | Canvas 2D | `labelValue` |
+| [Scatterplot Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=splom) | Every pair of variables plotted against every other. Finds the relationship worth a chart of its own. | Canvas 2D | `labelSeries` |
+| [2D Density Contour](https://hamza928505.github.io/OpenCharts/studio.html?chart=density-contour) | Smooths a cloud of points into nested bands of equal density — a topographic map of where the data sits. | D3 | `labelValue` |
 | [Connected Scatter](https://hamza928505.github.io/OpenCharts/studio.html?chart=connected-scatter) | A scatter whose points are joined in time order — traces how two variables moved together. | Chart.js | `xyGroups` |
 | [Quadrant Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=quadrant-chart) | A scatter cut into four named zones. The labels do the interpreting, which is the whole appeal — and the risk. | Canvas 2D | `items` |
 
 ## Distribution
 
-10 charts.
+11 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
@@ -106,10 +113,11 @@ for what each means and how to lay one out.
 | [Beeswarm](https://hamza928505.github.io/OpenCharts/studio.html?chart=beeswarm) | Every observation as its own dot, nudged aside so none hide. Honest about sample size. | Canvas 2D | `observations` |
 | [Barcode Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=barcode-plot) | One thin tick per observation on a shared scale. Reads clustering and outliers in almost no height. | Canvas 2D | `observations` |
 | [Radial Histogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-histogram) | Bins wrapped around a circle. The right choice when the variable itself is angular — wind, time of day. | Canvas 2D | `labelValue` |
+| [Stem & Leaf Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=stem-leaf) | A histogram that keeps the digits. The bars are made of the numbers themselves, so nothing is rounded away. | Canvas 2D | `observations` |
 
 ## Hierarchy
 
-6 charts.
+7 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
@@ -119,10 +127,11 @@ for what each means and how to lay one out.
 | [Icicle](https://hamza928505.github.io/OpenCharts/studio.html?chart=icicle) | A sunburst unrolled. Depth runs one way, share the other — easier to label than the radial form. | D3 | `tree` |
 | [Dendrogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=dendrogram) | The tree drawn as a tree. Shows structure and depth rather than the size of each part. | D3 | `tree` |
 | [Voronoi Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=voronoi) | Space divided by nearest point. Every cell is the territory closest to its seed. | D3 | `places` |
+| [Radial Dendrogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=dendrogram-radial) | The tree laid around a circle, leaves on the circumference. Fits a deeper hierarchy than a page is wide. | D3 | `tree` |
 
 ## Network
 
-5 charts.
+6 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
@@ -131,10 +140,11 @@ for what each means and how to lay one out.
 | [Adjacency Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=adjacency-matrix) | The same graph as a grid. Unreadable for paths, but far better than a hairball for dense networks. | Canvas 2D | `edges` |
 | [Parallel Sets](https://hamza928505.github.io/OpenCharts/studio.html?chart=parallel-sets) | Categorical flow across several dimensions. A Sankey for attributes rather than quantities. | Canvas 2D | `dimensions` |
 | [Venn Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=venn) | Overlapping sets. Honest for two or three; past that the geometry stops being able to tell the truth. | Canvas 2D | `items` |
+| [Non-ribbon Chord](https://hamza928505.github.io/OpenCharts/studio.html?chart=chord-nonribbon) | Nodes on a circle joined by thin curves instead of ribbons. Keeps forty connections countable where a chord diagram would go solid. | D3 | `edges` |
 
 ## Flow
 
-5 charts.
+6 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
@@ -143,13 +153,16 @@ for what each means and how to lay one out.
 | [Funnel](https://hamza928505.github.io/OpenCharts/studio.html?chart=funnel) | Stage-by-stage attrition. The taper is the drop-off; the side column is the honest number. | Canvas 2D | `items` |
 | [Marimekko](https://hamza928505.github.io/OpenCharts/studio.html?chart=marimekko) | Column width is one measure, segment height another — market size against mix. | Canvas 2D | `items` |
 | [Stream Graph](https://hamza928505.github.io/OpenCharts/studio.html?chart=stream-graph) | A stacked area freed from the baseline. Reads total volume and rhythm, not exact values. | D3 | `labelSeries` |
+| [Alluvial Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=alluvial) | One population re-sorted stage by stage. Blocks are where everybody is now; ribbons are who moved where. | D3 | `links` |
 
 ## Comparison
 
-12 charts.
+17 charts.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
+| [Word Cloud](https://hamza928505.github.io/OpenCharts/studio.html?chart=word-cloud) | Words sized by their count. Fast to read the top few terms, and honest about nothing below them. | Canvas 2D | `items` |
+| [Tally Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=tally-chart) | Counts as five-bar gates, the way they were written down in the field. Exact for small numbers, useless for large ones. | Canvas 2D | `items` |
 | [Slope Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=slope-chart) | Two points per item joined by a line. Rank change and direction, nothing else. | Canvas 2D | `pairs` |
 | [Candlestick](https://hamza928505.github.io/OpenCharts/studio.html?chart=candlestick) | Open, high, low and close in one mark. Body is the move, wick is the range. | Canvas 2D | `ohlc` |
 | [Parallel Coordinates](https://hamza928505.github.io/OpenCharts/studio.html?chart=parallel-coords) | One line per item crossing several axes. Crossings mean trade-offs. | D3 | `rowSeries` |
@@ -162,6 +175,9 @@ for what each means and how to lay one out.
 | [Bar with Error Bars](https://hamza928505.github.io/OpenCharts/studio.html?chart=error-bars) | Means with their uncertainty drawn on. A bar without this is a claim without a confidence interval. | Canvas 2D | `items` |
 | [Timeline](https://hamza928505.github.io/OpenCharts/studio.html?chart=timeline) | Priestley’s chart: one bar per span of time, stacked into lanes. Duration and overlap at a glance. | Canvas 2D | `items` |
 | [Calendar Heatmap](https://hamza928505.github.io/OpenCharts/studio.html?chart=calendar-heatmap) | A year as a grid of weeks. Made famous by contribution graphs; good for any daily count. | Canvas 2D | `labelValue` |
+| [Cycle Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=cycle-plot) | A small trend line inside each season, against that season's own mean. Separates "Julys are high" from "Julys are rising". | Canvas 2D | `labelSeries` |
+| [Dot Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=dot-plot) | One row per category, a dot per series on a shared axis. Reads more series than a grouped bar without the clutter of bars. | Canvas 2D | `labelSeries` |
+| [Time Table](https://hamza928505.github.io/OpenCharts/studio.html?chart=time-table) | A schedule grid: rows against time slots, filled only where something happens. The empty cells are half the message. | Canvas 2D | `matrix` |
 
 ## Finance
 
@@ -205,12 +221,12 @@ for what each means and how to lay one out.
 
 | Chart | What it is for | Engine | Data |
 |---|---|---|---|
-| [Line — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-line) | The same line chart with no Chart.js on the page. Canvas, DPR-aware, ~12KB of engine. | OpenCharts engine | `labelSeries` |
-| [Area — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-area) | The engine has no separate area class — it is the line chart with the fill switched on. | OpenCharts engine | `labelSeries` |
-| [Bar — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-bar) | Grouped, stacked or horizontal from one config key, drawn straight to canvas. | OpenCharts engine | `labelSeries` |
-| [Pie / Doughnut — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-pie) | One class covers both, with a centre-text slot the doughnut hole was made for. | OpenCharts engine | `items` |
-| [Scatter — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-scatter) | Points, optional bubble sizing, and a least-squares trend line the engine computes itself. | OpenCharts engine | `xyGroups` |
+| [Line — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-line) | The same line chart with no Chart.js on the page. Canvas, DPR-aware, ~12KB of engine. | OpenCharts | `labelSeries` |
+| [Area — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-area) | The engine has no separate area class — it is the line chart with the fill switched on. | OpenCharts | `labelSeries` |
+| [Bar — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-bar) | Grouped, stacked or horizontal from one config key, drawn straight to canvas. | OpenCharts | `labelSeries` |
+| [Pie / Doughnut — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-pie) | One class covers both, with a centre-text slot the doughnut hole was made for. | OpenCharts | `items` |
+| [Scatter — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-scatter) | Points, optional bubble sizing, and a least-squares trend line the engine computes itself. | OpenCharts | `xyGroups` |
 
 ---
 
-*Generated from `js/studio/registry.js`.*
+*Generated from the registry by `tools/build-wiki.mjs`. Do not edit by hand — regenerate.*

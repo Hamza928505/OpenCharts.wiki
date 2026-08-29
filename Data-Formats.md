@@ -4,28 +4,30 @@ Every chart takes a table. There are 15 layouts between them.
 
 Paste, type or upload a table in the studio and the chart redraws on it. Commas, tabs
 and semicolons all work; a header row is detected, and `1,234`, `$99` and `42%` all
-read as numbers. The gallery can also go the other way — paste a table into it and it
-narrows itself to the charts that can read it.
+read as numbers. A title row above the table is skipped, and the editor says how many
+it dropped. The gallery can also go the other way — paste a table into it and it
+narrows itself to the charts that can read it, offering the columns of your table a
+chart can take where it cannot take all of them.
 
 ## At a glance
 
 | Layout | Charts | In one line |
 |---|---|---|
-| [`labelSeries`](#labelseries) | 21 | The first column names each row; every column after it becomes its own series |
-| [`items`](#items) | 17 | One row per item: a name and the number beside it |
-| [`labelValue`](#labelvalue) | 14 | A label and a single value per row. |
-| [`observations`](#observations) | 8 | Raw measurements, one per row, as a group name and a value |
+| [`labelSeries`](#labelseries) | 25 | The first column names each row; every column after it becomes its own series. |
+| [`items`](#items) | 21 | One row per item: a name and the number beside it. |
+| [`labelValue`](#labelvalue) | 17 | A label and a single value per row. |
+| [`observations`](#observations) | 9 | Raw measurements, one per row, as a group name and a value — or one column per group. |
 | [`pairs`](#pairs) | 6 | A fixed set of columns per row, usually a label and two values set against each other. |
-| [`ohlc`](#ohlc) | 5 | Open, high, low and close |
-| [`rowSeries`](#rowseries) | 4 | Each row is one series, not each column |
-| [`xyGroups`](#xygroups) | 4 | A group name and an x/y position per row. |
-| [`tree`](#tree) | 4 | A hierarchy |
-| [`places`](#places) | 4 | A place and where it sits — a name with lon/lat, or a name with an x/y from 0 to 100. |
-| [`regions`](#regions) | 4 | A country name and its value |
-| [`edges`](#edges) | 3 | A source and a target |
-| [`links`](#links) | 2 | A row is a whole path |
-| [`matrix`](#matrix) | 1 | A grid: the first column labels the row, every column after it is one cell. |
-| [`dimensions`](#dimensions) | 1 | One column per dimension, named by its heading, then the count |
+| [`ohlc`](#ohlc) | 5 | Open, high, low and close, in that order. |
+| [`tree`](#tree) | 5 | A hierarchy: one level per column, a `Parent > Child` path in a single cell, or both in the same table. |
+| [`edges`](#edges) | 4 | A source and a target, and nothing else. |
+| [`places`](#places) | 4 | A place and where it sits: a name, a longitude, a latitude and a value. |
+| [`regions`](#regions) | 4 | A country name and its value. |
+| [`rowSeries`](#rowseries) | 4 | The transpose: each *row* is one series and every column after the name is a point along it. |
+| [`xyGroups`](#xygroups) | 4 | A group name and an x/y position per row — or just x and y where there is one group. |
+| [`links`](#links) | 3 | A row is a whole path, not one hop. |
+| [`matrix`](#matrix) | 2 | A grid: the first column labels the row, every column after it is one cell. |
+| [`dimensions`](#dimensions) | 1 | One column per dimension, named by its heading, then the count. |
 
 ---
 
@@ -43,7 +45,7 @@ East,610,720
 West,380,495
 ```
 
-**21 charts read this layout:**
+**25 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
@@ -61,10 +63,14 @@ West,380,495
 | [Radar](https://hamza928505.github.io/OpenCharts/studio.html?chart=radar-single) | `axis`, `Score` |
 | [Radar — Comparison](https://hamza928505.github.io/OpenCharts/studio.html?chart=radar-multi) | `axis`, `Us`, `Them` |
 | [Radar — Filled](https://hamza928505.github.io/OpenCharts/studio.html?chart=radar-filled) | `axis`, `Team` |
+| [Scatterplot Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=splom) | `item`, `Price`, `Rating`, `Reviews` |
+| [Radial Line](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-line) | `month`, `2024`, `2025` |
 | [Stream Graph](https://hamza928505.github.io/OpenCharts/studio.html?chart=stream-graph) | `region`, `2023`, `2024` |
 | [Bump Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=bump-chart) | `region`, `2023`, `2024` |
 | [Bar + Line](https://hamza928505.github.io/OpenCharts/studio.html?chart=mixed-bar-line) | `quarter`, `Revenue`, `Growth` |
 | [Stacked Bar + Total Line](https://hamza928505.github.io/OpenCharts/studio.html?chart=mixed-stacked-line) | `region`, `2023`, `2024` |
+| [Cycle Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=cycle-plot) | `month`, `2023`, `2024`, `2025` |
+| [Dot Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=dot-plot) | `role`, `Berlin`, `London` |
 | [Line — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-line) | `region`, `2023`, `2024` |
 | [Area — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-area) | `region`, `2023`, `2024` |
 | [Bar — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-bar) | `region`, `2023`, `2024` |
@@ -85,15 +91,19 @@ Churn,-0.5
 FY2024,0
 ```
 
-**17 charts read this layout:**
+**21 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
 | [Waterfall](https://hamza928505.github.io/OpenCharts/studio.html?chart=bar-waterfall) | `step`, `change` |
 | [Lollipop](https://hamza928505.github.io/OpenCharts/studio.html?chart=bar-lollipop) | `category`, `value` |
 | [Waffle](https://hamza928505.github.io/OpenCharts/studio.html?chart=waffle) | `browser`, `share` |
+| [Word Cloud](https://hamza928505.github.io/OpenCharts/studio.html?chart=word-cloud) | `term`, `count` |
+| [Dot Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=dot-matrix) | `category`, `value` |
+| [Tally Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=tally-chart) | `category`, `value` |
 | [Circle Pack](https://hamza928505.github.io/OpenCharts/studio.html?chart=bubble-pack) | `name`, `value` |
 | [Proportional Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=proportional-area) | `scope`, `value` |
+| [Nested Proportional Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=nested-area) | `source`, `value` |
 | [Venn Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=venn) | `set`, `size` |
 | [Funnel](https://hamza928505.github.io/OpenCharts/studio.html?chart=funnel) | `stage`, `count` |
 | [Marimekko](https://hamza928505.github.io/OpenCharts/studio.html?chart=marimekko) | `segment`, `share` |
@@ -111,7 +121,7 @@ FY2024,0
 
 ## labelValue
 
-A label and a single value per row.
+A label and a single value per row. The narrowest layout there is.
 
 An example, as [Confidence Band](https://hamza928505.github.io/OpenCharts/studio.html?chart=area-band) opens:
 
@@ -123,7 +133,7 @@ Day 3,21
 Day 4,22
 ```
 
-**14 charts read this layout:**
+**17 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
@@ -139,14 +149,17 @@ Day 4,22
 | [Polar Area](https://hamza928505.github.io/OpenCharts/studio.html?chart=polar-area) | `category`, `value` |
 | [Nightingale Rose](https://hamza928505.github.io/OpenCharts/studio.html?chart=nightingale-rose) | `category`, `value` |
 | [Scatter](https://hamza928505.github.io/OpenCharts/studio.html?chart=scatter-basic) | `x`, `y` |
+| [Hexagonal Binning](https://hamza928505.github.io/OpenCharts/studio.html?chart=hexbin) | `x`, `y` |
+| [2D Density Contour](https://hamza928505.github.io/OpenCharts/studio.html?chart=density-contour) | `x`, `y` |
 | [Radial Histogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-histogram) | `direction`, `count` |
+| [Radial Column](https://hamza928505.github.io/OpenCharts/studio.html?chart=radial-column) | `direction`, `speed` |
 | [Calendar Heatmap](https://hamza928505.github.io/OpenCharts/studio.html?chart=calendar-heatmap) | `date`, `count` |
 
 ---
 
 ## observations
 
-Raw measurements, one per row, as a group name and a value. The chart bins or summarises them — do not pre-aggregate.
+Raw measurements, one per row, as a group name and a value — or one column per group. Repeated group names are the point: they are what gives the chart a distribution.
 
 An example, as [Histogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=histogram) opens:
 
@@ -160,7 +173,7 @@ Treatment,71
 Treatment,58
 ```
 
-**8 charts read this layout:**
+**9 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
@@ -172,6 +185,7 @@ Treatment,58
 | [Cumulative Curve (ECDF)](https://hamza928505.github.io/OpenCharts/studio.html?chart=ecdf) | `group`, `value` |
 | [Beeswarm](https://hamza928505.github.io/OpenCharts/studio.html?chart=beeswarm) | `group`, `value` |
 | [Barcode Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=barcode-plot) | `group`, `value` |
+| [Stem & Leaf Plot](https://hamza928505.github.io/OpenCharts/studio.html?chart=stem-leaf) | `group`, `value` |
 
 ---
 
@@ -202,7 +216,7 @@ Under 25,34,66
 
 ## ohlc
 
-Open, high, low and close. A leading date column is optional.
+Open, high, low and close, in that order. A leading date column is ignored, so it is safe to keep one.
 
 An example, as [Candlestick](https://hamza928505.github.io/OpenCharts/studio.html?chart=candlestick) opens:
 
@@ -225,57 +239,9 @@ open,high,low,close
 
 ---
 
-## rowSeries
-
-Each **row** is one series, not each column. Sparklines, horizon bands and Likert scales want this — picking `labelSeries` instead transposes the chart silently.
-
-An example, as [Horizon Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=horizon-chart) opens:
-
-```
-metric,t1,t2,t3,t4,t5
-CPU,0.2,0.5,-0.3,0.8,0.1
-Memory,0.4,0.2,0.6,-0.1,0.3
-```
-
-**4 charts read this layout:**
-
-| Chart | Columns it expects |
-|---|---|
-| [Horizon Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=horizon-chart) | `metric`, `t1`, `t2`, `t3`, `t4`, `t5` |
-| [Sparkline](https://hamza928505.github.io/OpenCharts/studio.html?chart=sparkline) | `metric`, `Jan`, `Feb`, `Mar`, `Apr`, `May` |
-| [Diverging Stacked Bar (Likert)](https://hamza928505.github.io/OpenCharts/studio.html?chart=bar-diverging-stacked) | `question`, `Strongly disagree`, `Disagree`, `Neutral`, `Agree`, `Strongly agree` |
-| [Parallel Coordinates](https://hamza928505.github.io/OpenCharts/studio.html?chart=parallel-coords) | `item`, `Price`, `Rating`, `Reviews` |
-
----
-
-## xyGroups
-
-A group name and an x/y position per row.
-
-An example, as [Scatter — Clusters](https://hamza928505.github.io/OpenCharts/studio.html?chart=scatter-clusters) opens:
-
-```
-group,x,y
-High value,75,82
-High value,80,78
-Regular,45,48
-Regular,50,42
-```
-
-**4 charts read this layout:**
-
-| Chart | Columns it expects |
-|---|---|
-| [Scatter — Clusters](https://hamza928505.github.io/OpenCharts/studio.html?chart=scatter-clusters) | `group`, `x`, `y` |
-| [Bubble](https://hamza928505.github.io/OpenCharts/studio.html?chart=bubble) | `group`, `x`, `y` |
-| [Connected Scatter](https://hamza928505.github.io/OpenCharts/studio.html?chart=connected-scatter) | `group`, `x`, `y` |
-| [Scatter — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-scatter) | `group`, `x`, `y` |
-
----
-
 ## tree
 
-A hierarchy. One level per column, a `Parent > Child > Leaf` path in a single cell, or both in the same table — it splits on the arrow *and* across columns.
+A hierarchy: one level per column, a `Parent > Child` path in a single cell, or both in the same table.
 
 An example, as [Treemap](https://hamza928505.github.io/OpenCharts/studio.html?chart=treemap) opens:
 
@@ -286,7 +252,7 @@ Women > Tops > Tees,75
 Men > Shirts > Oxford,95
 ```
 
-**4 charts read this layout:**
+**5 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
@@ -294,12 +260,38 @@ Men > Shirts > Oxford,95
 | [Sunburst](https://hamza928505.github.io/OpenCharts/studio.html?chart=sunburst) | `path`, `value` |
 | [Icicle](https://hamza928505.github.io/OpenCharts/studio.html?chart=icicle) | `path`, `value` |
 | [Dendrogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=dendrogram) | `path`, `value` |
+| [Radial Dendrogram](https://hamza928505.github.io/OpenCharts/studio.html?chart=dendrogram-radial) | `path`, `value` |
+
+---
+
+## edges
+
+A source and a target, and nothing else. The nodes are whatever names appear.
+
+An example, as [Network Graph](https://hamza928505.github.io/OpenCharts/studio.html?chart=network) opens:
+
+```
+source,target
+Web,Gateway
+Mobile,Gateway
+Gateway,API
+API,Postgres
+```
+
+**4 charts read this layout:**
+
+| Chart | Columns it expects |
+|---|---|
+| [Network Graph](https://hamza928505.github.io/OpenCharts/studio.html?chart=network) | `source`, `target` |
+| [Arc Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=arc-diagram) | `source`, `target` |
+| [Adjacency Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=adjacency-matrix) | `source`, `target` |
+| [Non-ribbon Chord](https://hamza928505.github.io/OpenCharts/studio.html?chart=chord-nonribbon) | `source`, `target` |
 
 ---
 
 ## places
 
-A place and where it sits — a name with lon/lat, or a name with an x/y from 0 to 100.
+A place and where it sits: a name, a longitude, a latitude and a value. Longitude first — swapping the pair puts every mark in the sea.
 
 An example, as [Voronoi Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=voronoi) opens:
 
@@ -323,7 +315,7 @@ Depot S,62,82
 
 ## regions
 
-A country name and its value. Names are matched against the atlas spellings, with accents folded and common aliases resolved.
+A country name and its value. Spell countries out in full.
 
 An example, as [Choropleth Map](https://hamza928505.github.io/OpenCharts/studio.html?chart=choropleth) opens:
 
@@ -346,33 +338,57 @@ Italy,58
 
 ---
 
-## edges
+## rowSeries
 
-A source and a target. The node list is derived from the edges, so nodes are never listed separately.
+The transpose: each *row* is one series and every column after the name is a point along it. Sparklines, horizon bands and Likert scales are written this way, and choosing the wrong one of these two silently transposes the chart.
 
-An example, as [Network Graph](https://hamza928505.github.io/OpenCharts/studio.html?chart=network) opens:
+An example, as [Horizon Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=horizon-chart) opens:
 
 ```
-source,target
-Web,Gateway
-Mobile,Gateway
-Gateway,API
-API,Postgres
+metric,t1,t2,t3,t4,t5
+CPU,0.2,0.5,-0.3,0.8,0.1
+Memory,0.4,0.2,0.6,-0.1,0.3
 ```
 
-**3 charts read this layout:**
+**4 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
-| [Network Graph](https://hamza928505.github.io/OpenCharts/studio.html?chart=network) | `source`, `target` |
-| [Arc Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=arc-diagram) | `source`, `target` |
-| [Adjacency Matrix](https://hamza928505.github.io/OpenCharts/studio.html?chart=adjacency-matrix) | `source`, `target` |
+| [Horizon Chart](https://hamza928505.github.io/OpenCharts/studio.html?chart=horizon-chart) | `metric`, `t1`, `t2`, `t3`, `t4`, `t5` |
+| [Sparkline](https://hamza928505.github.io/OpenCharts/studio.html?chart=sparkline) | `metric`, `Jan`, `Feb`, `Mar`, `Apr`, `May` |
+| [Diverging Stacked Bar (Likert)](https://hamza928505.github.io/OpenCharts/studio.html?chart=bar-diverging-stacked) | `question`, `Strongly disagree`, `Disagree`, `Neutral`, `Agree`, `Strongly agree` |
+| [Parallel Coordinates](https://hamza928505.github.io/OpenCharts/studio.html?chart=parallel-coords) | `item`, `Price`, `Rating`, `Reviews` |
+
+---
+
+## xyGroups
+
+A group name and an x/y position per row — or just x and y where there is one group.
+
+An example, as [Scatter — Clusters](https://hamza928505.github.io/OpenCharts/studio.html?chart=scatter-clusters) opens:
+
+```
+group,x,y
+High value,75,82
+High value,80,78
+Regular,45,48
+Regular,50,42
+```
+
+**4 charts read this layout:**
+
+| Chart | Columns it expects |
+|---|---|
+| [Scatter — Clusters](https://hamza928505.github.io/OpenCharts/studio.html?chart=scatter-clusters) | `group`, `x`, `y` |
+| [Bubble](https://hamza928505.github.io/OpenCharts/studio.html?chart=bubble) | `group`, `x`, `y` |
+| [Connected Scatter](https://hamza928505.github.io/OpenCharts/studio.html?chart=connected-scatter) | `group`, `x`, `y` |
+| [Scatter — Custom Engine](https://hamza928505.github.io/OpenCharts/studio.html?chart=engine-scatter) | `group`, `x`, `y` |
 
 ---
 
 ## links
 
-A row is a whole path. `Ad, Visit, Checkout, 320` means 320 flowing Ad to Visit *and* Visit to Checkout. A hop appearing in more than one path is summed into one ribbon rather than drawn twice.
+A row is a whole path, not one hop. `Ad, Visit, Checkout, 320` is 320 flowing Ad → Visit *and* Visit → Checkout. A hop appearing in two paths is summed into one ribbon.
 
 An example, as [Sankey](https://hamza928505.github.io/OpenCharts/studio.html?chart=sankey) opens:
 
@@ -384,12 +400,13 @@ Visit,Checkout,3800
 Visit,Bounce,6500
 ```
 
-**2 charts read this layout:**
+**3 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
 | [Sankey](https://hamza928505.github.io/OpenCharts/studio.html?chart=sankey) | `from`, `to`, `value` |
 | [Chord Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=chord) | `from`, `to`, `value` |
+| [Alluvial Diagram](https://hamza928505.github.io/OpenCharts/studio.html?chart=alluvial) | `from`, `to`, `value` |
 
 ---
 
@@ -405,17 +422,18 @@ Mon,4,8,12,6
 Tue,3,9,14,7
 ```
 
-**1 chart read this layout:**
+**2 charts read this layout:**
 
 | Chart | Columns it expects |
 |---|---|
 | [Heatmap](https://hamza928505.github.io/OpenCharts/studio.html?chart=heatmap) | `day`, `0`, `1`, `2`, `3` |
+| [Time Table](https://hamza928505.github.io/OpenCharts/studio.html?chart=time-table) | `room`, `09`, `10`, `11`, `12` |
 
 ---
 
 ## dimensions
 
-One column per dimension, **named by its heading**, then the count. This chart is keyed by your own column names.
+One column per dimension, named by its heading, then the count. The headings are part of the data here.
 
 An example, as [Parallel Sets](https://hamza928505.github.io/OpenCharts/studio.html?chart=parallel-sets) opens:
 
@@ -427,7 +445,7 @@ Paid,Mobile,Purchase,180
 Email,Desktop,Purchase,160
 ```
 
-**1 chart read this layout:**
+**1 chart reads this layout:**
 
 | Chart | Columns it expects |
 |---|---|
@@ -435,4 +453,4 @@ Email,Desktop,Purchase,160
 
 ---
 
-*Generated from `js/studio/data-schemas.js` and `js/studio/dataio.js`.*
+*Generated from the registry by `tools/build-wiki.mjs`. Do not edit by hand — regenerate.*
